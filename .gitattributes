@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# These files must stay byte identical to the copies published on Hugging Face, line
+# endings and all, so that verify.py checks 11, 12 and 19 can SHA-256 both sides and get
+# one digest. Never let git normalise them.
+evidence/build_manifest.json -text -diff
+evidence/trainer_state.json  -text -diff
+pipeline/agri_calc.py        -text -diff
+pipeline/gen_agri.py         -text -diff
+pipeline/test_agri_calc.py   -text -diff
+pipeline/check_agri.py       -text -diff

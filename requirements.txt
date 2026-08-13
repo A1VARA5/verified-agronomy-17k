@@ -1,0 +1,13 @@
+# For the pipeline only. verify.py is standard library and needs none of this.
+#
+#   pipeline/agri_calc.py        standard library only
+#   pipeline/gen_agri.py         standard library only
+#   pipeline/test_agri_calc.py   standard library only
+#   pipeline/check_agri.py       standard library only for .jsonl; pyarrow for .parquet
+#
+# Stage 4, near-duplicate removal at MinHash Jaccard 0.85, used datasketch. That pass was
+# not preserved as a script (see PIPELINE.md); the pin is here so the stage is documented
+# with the dependency it needed.
+
+pyarrow>=14.0.0
+datasketch>=1.6.0

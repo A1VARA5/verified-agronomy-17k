@@ -1,0 +1,52 @@
+{
+  "total": 17199,
+  "by_family": {
+    "fertilizer": 3772,
+    "degree_days": 1980,
+    "grain": 1845,
+    "refusal": 1796,
+    "seeding": 1603,
+    "irrigation": 1577,
+    "spraying": 1428,
+    "economics": 1240,
+    "livestock": 1238,
+    "units": 720
+  },
+  "by_difficulty": {
+    "easy": 4953,
+    "medium": 8462,
+    "hard": 3784
+  },
+  "exactly_gradable": 15403,
+  "refusal_rows": 1796,
+  "verification_methods": {
+    "closed-form": 3765,
+    "inverse-recompute": 3704,
+    "area-roundtrip": 1428,
+    "dry-matter-conservation": 932,
+    "nutrient-balance": 779,
+    "demand-supply-roundtrip": 1238,
+    "per-day-resum": 1980,
+    "by-construction": 1796,
+    "dimensional-roundtrip": 1577
+  },
+  "citations": {
+    "SI / US customary conversion factors": 720,
+    "standard extension seeding-rate arithmetic": 1603,
+    "sprayer calibration 600-rule": 1428,
+    "Purdue \u2014 grain test weight considerations for corn": 805,
+    "OSU \u2014 bushels, test weights and calculations": 932,
+    "WSU extension fertilizer calculations": 2880,
+    "standard forage budgeting": 1238,
+    "NDSU NDAWN": 1980,
+    "gross margin budgeting": 1043,
+    "n/a \u2014 refusal by construction": 1796,
+    "FAO Irrigation & Drainage Paper 56": 1577,
+    "Cornell CSS412": 892,
+    "input costing": 197,
+    "Pioneer agronomy \u2014 moisture shrink": 108
+  },
+  "output_contract": "every row ends with: The final answer is $\boxed{...}$.",
+  "near_dup_threshold": 0.85,
+  "provenance": "100% generated for this dataset; no third-party text or images"
+}

@@ -1,0 +1,40 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # 06:20 UTC daily, so the badge reports whether the published artifacts are still live
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify.py
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No pip install step on purpose. verify.py and the two scripts it runs are
+      # standard library only, so checking the claims never depends on the tree that
+      # produced them.
+      - name: Show what we are running on
+        run: python -c "import sys; print(sys.version)"
+
+      - name: Offline checks
+        run: python verify.py --offline
+
+      - name: Full checks, local and network
+        run: python verify.py

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.parquet
+*.jsonl
+!evidence/*.json
+dataset/
+.venv/
+.DS_Store

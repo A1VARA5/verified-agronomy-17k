@@ -139,22 +139,39 @@ def expect(condition, message):
         raise AssertionError(message)
 
 
-def fetch(url, headers=None, retries=3, method="GET"):
+# 429 and 5xx are the host telling us to come back later, not an answer about the artifact.
+# A shared CI runner IP hits Hugging Face's anonymous rate limit often enough that treating
+# a 429 as a failed check would make the badge lie about the dataset.
+RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+
+def fetch(url, headers=None, retries=6, method="GET"):
     """GET a URL, returning (status, headers, body). Retries transient failures."""
     last = None
     hdrs = dict(UA)
     if headers:
         hdrs.update(headers)
     for attempt in range(retries):
+        backoff = min(60, 3 * (2 ** attempt))
         try:
             req = urllib.request.Request(url, headers=hdrs, method=method)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 return resp.status, dict(resp.headers), resp.read()
         except urllib.error.HTTPError as exc:
+            if exc.code in RETRY_STATUS and attempt < retries - 1:
+                after = (exc.headers or {}).get("Retry-After")
+                try:
+                    backoff = max(backoff, min(120, int(after)))
+                except (TypeError, ValueError):
+                    pass
+                note(f"HTTP {exc.code} from {url}, waiting {backoff}s and retrying")
+                time.sleep(backoff)
+                last = exc
+                continue
             return exc.code, dict(exc.headers or {}), b""
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(2 * (attempt + 1))
+            time.sleep(backoff)
     raise RuntimeError(f"could not reach {url}: {last}")
 
 
